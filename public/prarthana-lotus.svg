@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a1030"/>
+      <stop offset="55%" stop-color="#7a1f4d"/>
+      <stop offset="100%" stop-color="#c97a2b"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe8f1"/>
+      <stop offset="65%" stop-color="#f79fc0"/>
+      <stop offset="100%" stop-color="#c94f82"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="50%" stop-color="#f4c453"/>
+      <stop offset="100%" stop-color="#c98722"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#ffd6e7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd6e7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="320" cy="175" r="155" fill="url(#glow)"/>
+  <circle cx="320" cy="168" r="96" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-opacity="0.5"/>
+  <g transform="translate(320 202)">
+    <!-- Outer petals -->
+    <path d="M0 -8 C-38 -12,-92 -38,-108 -74 C-72 -76,-28 -50,0 -8 Z" fill="url(#petal)" opacity="0.82"/>
+    <path d="M0 -8 C38 -12,92 -38,108 -74 C72 -76,28 -50,0 -8 Z" fill="url(#petal)" opacity="0.82"/>
+    <!-- Mid petals -->
+    <path d="M0 -10 C-36 -30,-74 -72,-66 -112 C-34 -96,-10 -56,0 -10 Z" fill="url(#petal)" opacity="0.93"/>
+    <path d="M0 -10 C36 -30,74 -72,66 -112 C34 -96,10 -56,0 -10 Z" fill="url(#petal)" opacity="0.93"/>
+    <!-- Center petal -->
+    <path d="M0 -12 C-28 -44,-26 -98,0 -132 C26 -98,28 -44,0 -12 Z" fill="#fff2f7" stroke="url(#gold)" stroke-width="1.5"/>
+    <!-- Inner golden base -->
+    <path d="M-54 6 Q0 -12 54 6 Q0 28 -54 6 Z" fill="url(#gold)" opacity="0.92"/>
+    <circle cx="0" cy="-16" r="5" fill="#fff0a6"/>
+    <!-- Subtle lotus veins -->
+    <path d="M0 -18 L0 -116" stroke="#f09cbc" stroke-width="1.2" opacity="0.55"/>
+  </g>
+  <text x="320" y="294" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" letter-spacing="6" fill="#fff5e6">PRARTHANA FLOWERS</text>
+  <text x="320" y="318" text-anchor="middle" font-family="sans-serif" font-size="11" letter-spacing="4" fill="#ffe1b0" opacity="0.85">FRESH FLORALS · USA CLIENT</text>
+</svg>
