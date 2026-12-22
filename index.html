@@ -5,9 +5,11 @@
 <title>K. Gopikashree | Frontend Developer</title>
 <meta name="description" content="Dark, animated personal portfolio for K. Gopikashree, a frontend developer and aspiring data analyst. Features a stretchy, jelly-like interactive portrait you can drag and poke, a skills marquee, project cards that stack on scroll, and contact links.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="./portrait/rest.png">
+<link rel="apple-touch-icon" href="./portrait/rest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0C0C0C;--ink:#D7E2EA;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -43,9 +45,9 @@ nav a{transition:opacity .2s}nav a:hover{opacity:.7}
 #faceHand.shut .open{display:none}
 #faceHand.shut .grab{display:block}
 .role-badges{position:absolute;inset:0;pointer-events:none;z-index:25}
-.role-pill{position:absolute;left:50%;top:56%;padding:.48rem 1.05rem;border-radius:999px;background:#fff;border:1px solid rgba(12,12,12,.12);color:#0C0C0C;font-size:clamp(.72rem,1vw,.88rem);font-weight:600;letter-spacing:.02em;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.42),0 0 18px rgba(255,255,255,.22);opacity:0;transform:translate(-50%,-50%) scale(.25);transition:opacity .45s ease,transform .65s cubic-bezier(.22,1.25,.36,1)}
-.role-pill::after{content:'';position:absolute;width:10px;height:10px;background:#fff;transform:rotate(45deg)}
-.role-pill::before{content:'✦';position:absolute;font-size:.78rem;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.95);opacity:0;animation:sparkleTwinkle 1.6s ease-in-out infinite}
+.role-pill{position:absolute;left:50%;top:56%;padding:.48rem 1.05rem;border-radius:999px;background:linear-gradient(180deg,#BBCCD7 0%,#8A97A5 100%);border:1px solid rgba(187,204,215,.45);color:#0C0C0C;font-size:clamp(.72rem,1vw,.88rem);font-weight:600;letter-spacing:.02em;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 18px rgba(187,204,215,.18);opacity:0;transform:translate(-50%,-50%) scale(.25);transition:opacity .45s ease,transform .65s cubic-bezier(.22,1.25,.36,1)}
+.role-pill::after{content:'';position:absolute;width:10px;height:10px;background:#95A2AF;transform:rotate(45deg)}
+.role-pill::before{content:'✦';position:absolute;font-size:.78rem;color:#BBCCD7;text-shadow:0 0 10px rgba(187,204,215,.85);opacity:0;animation:sparkleTwinkle 1.6s ease-in-out infinite}
 .rp-1::after{right:-4px;bottom:8px}
 .rp-2::after{left:-4px;bottom:8px}
 .rp-3::after{right:-4px;top:8px}
@@ -67,10 +69,12 @@ nav a{transition:opacity .2s}nav a:hover{opacity:.7}
 .mq{padding:1.8rem 0 1.2rem;overflow:hidden}
 /* about (spacious, airy layout) */
 .about{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5rem;padding:5.5rem 2rem 6.5rem;max-width:78rem;margin:0 auto}
+.bg-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;pointer-events:none;z-index:0;filter:grayscale(1) contrast(1.6) brightness(.55);mix-blend-mode:screen;opacity:.85}
+main{position:relative;z-index:1}
 .about-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.8rem,6vw,5.5rem);align-items:center;width:100%}
 .about-text{text-align:left;display:flex;flex-direction:column;gap:1.35rem;padding:.5rem 0}
-.about-tag{display:inline-block;width:fit-content;padding:.3rem .95rem;border-radius:999px;border:1px solid rgba(215,226,234,.3);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#BBCCD7;background:rgba(215,226,234,.06)}
-.about-text h3{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:800;text-transform:uppercase;line-height:1.08;letter-spacing:-.01em}
+.about-tag{display:inline-block;width:fit-content;padding:.26rem .85rem;border-radius:999px;border:1px solid rgba(215,226,234,.3);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#BBCCD7;background:rgba(215,226,234,.06)}
+.about-text h3{font-size:clamp(1.25rem,2.2vw,1.8rem);font-weight:800;text-transform:uppercase;line-height:1.12;letter-spacing:-.01em}
 /* ReflectiveCard (ported verbatim from React Bits WebGL2 shader) */
 .rc-card{position:relative;perspective:900px;touch-action:pan-y;user-select:none;-webkit-user-select:none;width:100%}
 .rc-body{position:relative;width:100%;overflow:hidden;border-radius:24px;background:#1d1c22;box-shadow:0 22px 44px -20px rgba(0,0,0,.85),0 6px 16px -8px rgba(0,0,0,.5);transform:translate3d(0,0,0) rotateX(var(--rc-rx,0deg)) rotateY(var(--rc-ry,0deg));isolation:isolate;will-change:transform}
@@ -88,7 +92,7 @@ nav a{transition:opacity .2s}nav a:hover{opacity:.7}
 .rc-label{color:rgba(244,244,245,.55);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
 .rc-value{color:#f4f4f5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;letter-spacing:.03em}
 .rc-tile{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#3a3644 0%,#27242f 100%);box-shadow:0 4px 10px -4px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12);color:rgba(244,244,245,.75)}
-.about-text p{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(.92rem,1.25vw,1.04rem);font-weight:400;line-height:1.82;letter-spacing:.01em;color:rgba(244,244,245,.88)}
+.about-text p{font-family:'DM Sans',sans-serif;font-size:clamp(.95rem,1.25vw,1.08rem);font-weight:400;line-height:1.82;letter-spacing:.005em;color:rgba(244,244,245,.88)}
 .about-photo{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(215,226,234,.22);box-shadow:0 24px 60px rgba(0,0,0,.55);background:#0c0c10;cursor:pointer;aspect-ratio:4/3}
 .about-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .6s ease}
 .about-photo:hover img{transform:scale(1.03)}
@@ -100,8 +104,8 @@ nav a{transition:opacity .2s}nav a:hover{opacity:.7}
 .fi-left.in,.fi-right.in{opacity:1;transform:none;filter:blur(0)}
 .about .sub{font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.82rem;opacity:.65;text-align:center}
 @media(max-width:780px){.about-row{grid-template-columns:1fr}.about-row.rev .about-photo{order:-1}.rp-1{top:13%;left:3%}.rp-2{top:18%;right:3%}.rp-3{bottom:26%;left:3%}.rp-4{bottom:21%;right:3%}}
-/* services (dark section with compact light cards) */
-.white{background:var(--bg);color:var(--ink);padding:4rem 1.25rem 6rem}
+/* services (transparent section so full-screen bg video shows, with light cards) */
+.white{background:transparent;color:var(--ink);padding:4rem 1.25rem 6rem}
 .white h2{margin-bottom:2.4rem}
 .items{max-width:58rem;margin:auto;display:grid;gap:.95rem}
 .it{display:flex;gap:clamp(1rem,2.6vw,1.9rem);align-items:center;padding:clamp(1.05rem,2.2vw,1.45rem) clamp(1.2rem,2.8vw,1.9rem);background:#fff;color:#0C0C0C;border-radius:20px;border:0;box-shadow:0 14px 34px rgba(0,0,0,.32);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
@@ -111,10 +115,17 @@ nav a{transition:opacity .2s}nav a:hover{opacity:.7}
 .it h3{font-weight:700;text-transform:uppercase;font-size:clamp(.95rem,1.45vw,1.22rem);color:#0C0C0C;letter-spacing:.02em}
 .it p{font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;line-height:1.58;max-width:42rem;font-size:clamp(.82rem,1.12vw,.94rem);color:rgba(12,12,12,.72);margin-top:.25rem}
 /* skills */
-.dark{background:var(--bg);position:relative;z-index:10;padding:4rem 1.25rem 6rem}
+.dark{background:transparent;position:relative;z-index:10;padding:4rem 1.25rem 6rem}
 .skills{max-width:64rem;margin:2.6rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;padding-bottom:6rem}
 /* live website showcase */
 .live-sec{max-width:68rem;margin:0 auto;padding:6rem 0}
+.sparkles-head{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:.75rem}
+.sparkles-beam{position:relative;width:min(38rem,90%);height:68px;margin-top:.35rem;overflow:hidden;-webkit-mask-image:radial-gradient(280px 56px at top,#fff 20%,transparent 95%);mask-image:radial-gradient(280px 56px at top,#fff 20%,transparent 95%)}
+.sparkles-line1{position:absolute;left:12%;right:12%;top:0;height:2px;background:linear-gradient(90deg,transparent,#6366f1,transparent);filter:blur(1px)}
+.sparkles-line2{position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,#6366f1,transparent)}
+.sparkles-line3{position:absolute;left:32%;right:32%;top:0;height:4px;background:linear-gradient(90deg,transparent,#38bdf8,transparent);filter:blur(2px)}
+.sparkles-line4{position:absolute;left:32%;right:32%;top:0;height:1px;background:linear-gradient(90deg,transparent,#38bdf8,transparent)}
+.sparkles-cv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .live-card{position:relative;margin-top:2.5rem;border-radius:28px;border:1px solid rgba(215,226,234,.24);background:linear-gradient(135deg,#19130f 0%,#121216 55%,#2b1b17 100%);padding:clamp(1.6rem,4vw,2.6rem);display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);transition:border-color .3s,transform .3s}
 .live-card::after{content:'';position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(184,134,11,.28),transparent 70%);right:-40px;top:-60px;pointer-events:none}
 .live-card:hover{border-color:rgba(215,226,234,.55);transform:translateY(-3px)}
@@ -241,6 +252,9 @@ footer{text-align:center;padding:2rem;font-size:.8rem;opacity:.4}
 </style>
 </head>
 <body>
+<video class="bg-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true">
+  <source src="./about-bg.mp4" type="video/mp4">
+</video>
 <main>
 <section class="hero" id="top">
   <nav class="fi"><a href="#about">About</a><a href="#services">What I Do</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
@@ -628,7 +642,7 @@ const ACTS={
   surprise:[['shock',60,650,{jolt:[.46,.34,0,-.4,.25]}],['laugh',70,650]],
   fly:'fly',tug:'tug'
 };
-const ROTATION=['shifty','cheeky','fly','winkFun','tug','surprise'];
+const ROTATION=['shifty','cheeky','winkFun','surprise'];
 
 let ready=false,tStart=0,last=performance.now();
 let pu=.46,pv=.31,onHead=false,zone=null,zoneSince=0;
@@ -714,28 +728,21 @@ addEventListener('pointermove',e=>{
   const rb=$('#roleBadges');if(rb)rb.classList.toggle('show',onHead);
   const z=onHead?zoneAt(pu,pv):null;
   if(z!==zone){zone=z;zoneSince=now}
-  wrap.style.cursor=pressed?'grabbing':onHead?'grab':'';
-  if(onHead&&!pressed)poke(pu,pv,dx*.00035,dy*.00035,.07);
-  if(pressed&&brush){
-    let px=pu-brush.u,py=pv-brush.v;const L=Math.hypot(px,py),lim=.24;
-    if(L>0){const k=lim*(1-Math.exp(-L/lim))/L;px*=k;py*=k}
-    brush.px=px;brush.py=py;
-  }
+  wrap.style.cursor=onHead?'pointer':'';
 });
 wrap.addEventListener('pointerdown',e=>{
   const now=performance.now(),[u,v]=toUv(e.clientX,e.clientY);
   if(!onPortrait(u,v))return;
-  wake(now);endAct();pressed=true;downAt=now;downU=u;downV=v;takeHold(u,v);
+  wake(now);endAct();pressed=true;downAt=now;downU=u;downV=v;
   moodFace=null;wrap.setPointerCapture(e.pointerId);e.preventDefault();
 });
 function release(){
   if(!pressed)return;
-  const now=performance.now(),L=Math.hypot(brush.px,brush.py),z=zoneAt(downU,downV),held=now-downAt;
-  pressed=false;brush=null;wrap.style.cursor=onHead?'grab':'';
-  pulls=pulls.filter(t=>now-t<14000);
-  if(L<.03&&held<380){
+  const now=performance.now(),z=zoneAt(downU,downV),held=now-downAt;
+  pressed=false;brush=null;wrap.style.cursor=onHead?'pointer':'';
+  if(held<420){
     const r=ZONES.tap[z]||'laugh';
-    moodFace=r;moodUntil=now+1100;poke(downU,downV,0,.5,.06);
+    moodFace=r;moodUntil=now+1100;
     return;
   }
   pulls.push(now);
@@ -1264,6 +1271,40 @@ document.querySelectorAll('[data-scramble]').forEach(el=>{
       scrambleOne(i,420,Math.min(420,d*0.7));
     });
   });
+});
+})();
+</script>
+<script>
+// ===== ACETERNITY SPARKLES (twinkling starfield under every main section title) =====
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('h2.big').forEach(h2=>{
+  const wrap=document.createElement('div');wrap.className='sparkles-head';
+  h2.parentNode.insertBefore(wrap,h2);wrap.appendChild(h2);
+  const beam=document.createElement('div');beam.className='sparkles-beam';beam.setAttribute('aria-hidden','true');
+  beam.innerHTML='<div class="sparkles-line1"></div><div class="sparkles-line2"></div><div class="sparkles-line3"></div><div class="sparkles-line4"></div><canvas class="sparkles-cv"></canvas>';
+  wrap.appendChild(beam);
+  const cv=beam.querySelector('canvas'),ctx=cv.getContext('2d');if(!ctx)return;
+  let W=1,H=1,raf=0,vis=false,pts=[];
+  const init=()=>{
+    const r=cv.getBoundingClientRect();W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));
+    const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    pts=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.2,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,ph:Math.random()*6.28,sp:.02+Math.random()*.035}));
+  };
+  const tick=()=>{
+    raf=0;if(!vis)return;
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      if(!reduce){p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;p.ph+=p.sp}
+      const a=.2+.8*(.5+.5*Math.sin(p.ph));
+      ctx.fillStyle=`rgba(255,255,255,${a.toFixed(3)})`;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
+    }
+    if(!reduce)raf=requestAnimationFrame(tick);
+  };
+  new ResizeObserver(init).observe(cv);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf){if(W<2)init();raf=requestAnimationFrame(tick)}}).observe(beam);
+  init();
 });
 })();
 </script>
