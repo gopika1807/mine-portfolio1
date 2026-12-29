@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0C0C0C;--ink:#D7E2EA;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#000000;--ink:#D7E2EA;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);font-family:'Kanit',sans-serif;color:var(--ink);scroll-behavior:smooth}
 body{overflow-x:clip}
@@ -69,7 +69,7 @@ nav a{transition:opacity .2s}nav a:hover{opacity:.7}
 .mq{padding:1.8rem 0 1.2rem;overflow:hidden}
 /* about (spacious, airy layout) */
 .about{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5rem;padding:5.5rem 2rem 6.5rem;max-width:78rem;margin:0 auto}
-.bg-video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;pointer-events:none;z-index:0;filter:grayscale(1) contrast(1.6) brightness(.55);mix-blend-mode:screen;opacity:.85}
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1;filter:grayscale(1) contrast(1.6) brightness(.55);mix-blend-mode:screen;opacity:.85;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
 main{position:relative;z-index:1}
 .about-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.8rem,6vw,5.5rem);align-items:center;width:100%}
 .about-text{text-align:left;display:flex;flex-direction:column;gap:1.35rem;padding:.5rem 0}
@@ -104,8 +104,8 @@ main{position:relative;z-index:1}
 .fi-left.in,.fi-right.in{opacity:1;transform:none;filter:blur(0)}
 .about .sub{font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.82rem;opacity:.65;text-align:center}
 @media(max-width:780px){.about-row{grid-template-columns:1fr}.about-row.rev .about-photo{order:-1}.rp-1{top:13%;left:3%}.rp-2{top:18%;right:3%}.rp-3{bottom:26%;left:3%}.rp-4{bottom:21%;right:3%}}
-/* services (transparent section so full-screen bg video shows, with light cards) */
-.white{background:transparent;color:var(--ink);padding:4rem 1.25rem 6rem}
+/* services (dark section with compact light cards) */
+.white{background:var(--bg);color:var(--ink);padding:4rem 1.25rem 6rem}
 .white h2{margin-bottom:2.4rem}
 .items{max-width:58rem;margin:auto;display:grid;gap:.95rem}
 .it{display:flex;gap:clamp(1rem,2.6vw,1.9rem);align-items:center;padding:clamp(1.05rem,2.2vw,1.45rem) clamp(1.2rem,2.8vw,1.9rem);background:#fff;color:#0C0C0C;border-radius:20px;border:0;box-shadow:0 14px 34px rgba(0,0,0,.32);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
@@ -115,7 +115,7 @@ main{position:relative;z-index:1}
 .it h3{font-weight:700;text-transform:uppercase;font-size:clamp(.95rem,1.45vw,1.22rem);color:#0C0C0C;letter-spacing:.02em}
 .it p{font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;line-height:1.58;max-width:42rem;font-size:clamp(.82rem,1.12vw,.94rem);color:rgba(12,12,12,.72);margin-top:.25rem}
 /* skills */
-.dark{background:transparent;position:relative;z-index:10;padding:4rem 1.25rem 6rem}
+.dark{background:var(--bg);position:relative;z-index:10;padding:4rem 1.25rem 6rem}
 .skills{max-width:64rem;margin:2.6rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;padding-bottom:6rem}
 /* live website showcase */
 .live-sec{max-width:68rem;margin:0 auto;padding:6rem 0}
@@ -252,11 +252,11 @@ footer{text-align:center;padding:2rem;font-size:.8rem;opacity:.4}
 </style>
 </head>
 <body>
-<video class="bg-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true">
-  <source src="./about-bg.mp4" type="video/mp4">
-</video>
 <main>
 <section class="hero" id="top">
+  <video class="bg-video" autoplay loop muted playsinline preload="metadata" aria-hidden="true">
+    <source src="./about-bg.mp4" type="video/mp4">
+  </video>
   <nav class="fi"><a href="#about">About</a><a href="#services">What I Do</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
   <h1 class="hg fi" style="transition-delay:.15s">Hi, I’m Gopikashree</h1>
   <div class="hero-stage">
